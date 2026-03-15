@@ -1,0 +1,61 @@
+<!-- app.component.html -->
+<div class="app-container">
+  <!-- Header -->
+  <header class="header">
+    <h1>Optimize Your Links</h1>
+    <p>Transform long URLs. Optimize your links. Track with ease.</p>
+  </header>
+
+  <!-- Shortener Form -->
+  <section class="shortener-form">
+    <div class="input-group">
+      <input matInput [formControl]="urlControl" placeholder="https://example.com/very-long-to-short-and-track">
+      <button mat-raised-button color="primary" (click)="shortenUrl()" [disabled]="!urlControl.valid">Shorten Now</button>
+       
+    </div>
+    <div><mat-checkbox class="example-margin" [(ngModel)]="isPrivate">Make this link private</mat-checkbox></div>
+    <div *ngIf="shortUrl" class="short-url-group">
+         <h3>Your Short Link is Ready</h3>
+        <div class="input-group">
+      <input matInput [value]="shortUrl" readonly>
+      <button mat-raised-button color="primary" (click)="copyShortUrl(shortUrl)">Copy Link</button>
+    </div>
+    </div>
+  </section>
+
+  <section class="example-section">
+ 
+</section>
+
+  <!-- Public Links -->
+  <section class="public-links">
+      <h2>Public Links</h2>  
+      <div class="input-group">
+        <input matInput [value]="filtertext" (input)="onFilterChange($event)" placeholder="Filter links...">
+        </div>      
+    
+    
+    <div class="links-grid">
+       
+      <div class="link-card" *ngFor="let link of filteredLinks">
+        
+        <!-- <div class="link-short" (click)="copyShortUrl()"> {{link.short}} </div> -->
+        <!-- <a [href]="link.long" class="link-short" target="_blank">
+  {{ link.short }}
+        </a> -->
+        <button class="link-short" (click)="clickLink(link.id, link.long)"> {{link.short}} </button>
+        <div class="link-long">{{link.long}}</div>
+        <div class="link-metrics">
+          <span>Clicks: {{link.clickCount}}</span>
+          <span>Created: {{link.created}}</span>
+        </div>
+         <button mat-icon-button color="primary"  (click)="copyShortUrl(link.short)" aria-label="Copy Link">
+          <mat-icon>content_copy</mat-icon>
+        </button>
+        <button mat-icon-button color="accent" (click)="DeleteLink(link.id)" aria-label="View Analytics">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>

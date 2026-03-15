@@ -1,0 +1,31 @@
+import { Injectable } from '@angular/core';
+import { HttpService } from './http.service';
+import { Observable } from 'rxjs/internal/Observable';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class TinyurlserviceService {
+
+  apiLink = 'https://localhost:7092/api/link';
+  constructor(private httpService: HttpService) 
+  {
+
+  }
+  SaveUrl(input : any): Observable<any> {    
+  return this.httpService.post<any>(this.apiLink, input );
+}
+
+ GetPublicLinks(): Observable<any> {    
+  return this.httpService.get<any>(this.apiLink );
+}
+updateCount(id: number): Observable<any> {    
+  return this.httpService.put<any>(this.apiLink + `?id=${id}`, {});
+}
+
+deleteLink(id: number): Observable<any> {    
+  return this.httpService.delete<any>(this.apiLink + `?id=${id}`);
+}
+
+  
+}
