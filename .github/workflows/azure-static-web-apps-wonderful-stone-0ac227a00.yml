@@ -19,6 +19,12 @@ jobs:
         with:
           submodules: true
           lfs: false
+      - name: Create App Settings
+        run: |
+          mkdir -p src/assets
+          echo '{
+            "apiUrl": "${{ secrets.PROD_API_URL }}"
+          }' > src/assets/appsettings.json
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
