@@ -1,16 +1,17 @@
 import { Injectable } from '@angular/core';
 import { HttpService } from './http.service';
 import { Observable } from 'rxjs/internal/Observable';
+import { AppInitService } from './app-init.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TinyurlserviceService {
 
-  apiLink = 'https://localhost:7092/api/link';
-  constructor(private httpService: HttpService) 
+  apiLink = '';
+  constructor(private httpService: HttpService, appInitService: AppInitService) 
   {
-
+    this.apiLink=  appInitService.apiUrl + 'link'
   }
   SaveUrl(input : any): Observable<any> {    
   return this.httpService.post<any>(this.apiLink, input );

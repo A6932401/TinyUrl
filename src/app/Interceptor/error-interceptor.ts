@@ -20,6 +20,7 @@ export const ErrorInterceptor: HttpInterceptorFn = (req, next) => {
             errorMessage = `Bad Request: ${error.message}`;
             break;
           case 404:
+            console.log(error);
             errorMessage = `Not Found: The requested resource does not exist`;
             break;
           case 500:
