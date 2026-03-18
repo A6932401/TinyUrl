@@ -21,6 +21,7 @@ jobs:
           lfs: false
       - name: Create App Settings
         run: |
+          mkdir -p src/assets
           echo '{
             "apiUrl": "${{ secrets.PROD_API_URL }}"
           }' > src/assets/appsettings.json
