@@ -2,7 +2,7 @@
 .app-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 10px;
   font-family: 'Roboto', sans-serif;
   background: #f8f9ff;
   min-height: 100vh;
@@ -44,10 +44,10 @@
 
 .shortener-form {
   background: white;
-  padding: 20px;
+  padding: 10px;
   border-radius: 16px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  margin-bottom: 40px;
+  margin-bottom: 10px;
 }
 
 .input-group {
@@ -95,7 +95,7 @@
 
 .public-links {
   background: white;
-  padding: 20px;
+  padding: 10px;
   border-radius: 16px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
@@ -131,7 +131,7 @@
 }
 
 .link-card {
-  padding: 20px;
+  padding: 10px;
   border: 1px solid #f1f5f9;
   border-radius: 12px;
   background: #fafbff;
@@ -170,6 +170,7 @@
   border: none;
   cursor: pointer;
   text-decoration: underline;
+  word-break: break-all;
 }
 
 .link-metrics {
