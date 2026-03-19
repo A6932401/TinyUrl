@@ -8,11 +8,12 @@ import { FormsModule} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
 import { TinyurlserviceService } from '../../Service/tinyurlservice.service';
 import { NotificationService } from '../../Service/notification.service';
+import {MatTooltipModule} from '@angular/material/tooltip';
 
 
 @Component({
   selector: 'app-tiny-url',
-   imports: [CommonModule, ReactiveFormsModule, MatInputModule, MatButtonModule,MatIconModule,MatCheckboxModule,FormsModule], 
+   imports: [CommonModule, ReactiveFormsModule, MatInputModule, MatButtonModule,MatIconModule,MatTooltipModule ,MatCheckboxModule,FormsModule], 
    providers: [TinyurlserviceService,NotificationService],
   templateUrl: './tiny-url.component.html',
   styleUrl: './tiny-url.component.scss'
@@ -30,14 +31,7 @@ export class TinyUrlComponent implements OnInit {
   filtertext = '';
   
   isPrivate = false;
-  publicLinks = [
-    { id: '1', long: 'https://example.com/very-long-url-to-track-and-share', short: 'lnkshort.io/ABC',clickCount: 123, created: '2d ago' },
-    { id: '2', long: 'https://portfolio.designer.com/project2', short: 'lnkshort.io/DEF',clickCount: 456, created: '1d ago' },
-    { id: '3', long: 'https://google.com/search?q=links', short: 'lnkshort.io/GHI',clickCount: 789, created: '3d ago' },
-    { id: '4', long: 'https://google.com/search?q=links', short: 'lnkshort.io/GHI',clickCount: 789, created: '3d ago' },
-    { id: '5', long: 'https://google.com/search?q=links', short: 'lnkshort.io/GHI',clickCount: 789, created: '3d ago' },
-    { id: '6', long: 'https://google.com/search?q=links', short: 'lnkshort.io/GHI',clickCount: 789, created: '3d ago' }
-  ];
+  publicLinks : any[] = [];
   filteredLinks = this.publicLinks;
 ngOnInit(): void {
       this.Service.GetPublicLinks().subscribe({
@@ -57,7 +51,7 @@ ngOnInit(): void {
       this.Service.SaveUrl(saveLink).subscribe({
       next: (data) => { 
         this.notificationService.success('URL saved successfully'); 
-        console.log('URL saved:', data);
+        
         this.shortUrl = data.response.shortlink; 
         if(!this.isPrivate)
         {
@@ -66,7 +60,10 @@ ngOnInit(): void {
         }
         
       },
-      error: (error ) => { this.notificationService.error('Error saving URL'); }
+      error: (error ) => { this.notificationService.error('Error saving URL');
+          this.notificationService.error(error.error?.message || 'An error occurred while saving the URL');
+
+       }
     });
       this.urlControl.reset();
     }
@@ -74,15 +71,23 @@ ngOnInit(): void {
 
   copyShortUrl(shortUrl: string) {
     navigator.clipboard.writeText(shortUrl);
+    this.notificationService.success('URL copied to clipboard'); 
   }
   clickLink(id: string, originalUrl: string) {
     this.Service.updateCount(Number(id) ).subscribe({
       next: (data) => {
         console.log('Link click updated:', data);
        window.open(originalUrl, '_blank');
+       this.filteredLinks = this.filteredLinks.map(link => {
+  return link.id === id 
+    ? { ...link, clickCount: link.clickCount + 1 } 
+    : link;
+});
+       this.notificationService.success('Redirecting to original URL'); 
       },
       error: (error) => {
         console.error('Error updating link click:', error);
+        this.notificationService.error('Error redirecting to original URL');
       }
     });
   }
@@ -92,9 +97,11 @@ ngOnInit(): void {
         console.log('Link deleted:', data);
         this.publicLinks = this.publicLinks.filter(link => link.id !== id);
         this.filteredLinks = this.publicLinks;
+        this.notificationService.success('Link deleted successfully'); 
       },
       error: (error) => {
         console.error('Error deleting link:', error);
+        this.notificationService.error('Error deleting link'); 
       }
     });
   }

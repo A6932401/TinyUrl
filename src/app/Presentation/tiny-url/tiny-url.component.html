@@ -46,14 +46,14 @@
         <button class="link-short" (click)="clickLink(link.id, link.long)"> {{link.short}} </button>
         <div class="link-long">{{link.long}}</div>
         <div class="link-metrics">
-          <span>Clicks: {{link.clickCount}}</span>
-          <span>Created: {{link.created}}</span>
+          <span style="margin-right: 10px;"> {{link.clickCount}} Clicks </span>
+          <span>Created  {{link.created}}</span>
         </div>
-         <button mat-icon-button color="primary"  (click)="copyShortUrl(link.short)" aria-label="Copy Link">
-          <mat-icon>content_copy</mat-icon>
+         <button mat-icon-button color="primary" (click)="copyShortUrl(link.short)" aria-label="Copy Link">
+          <mat-icon matTooltip="Copy Link">content_copy</mat-icon>
         </button>
-        <button mat-icon-button color="accent" (click)="DeleteLink(link.id)" aria-label="View Analytics">
-          <mat-icon>delete</mat-icon>
+        <button mat-icon-button color="accent" mat-icon-tooltip = "Delete Link" (click)="DeleteLink(link.id)" aria-label="View Analytics">
+          <mat-icon matTooltip="Delete Link">delete</mat-icon>
         </button>
       </div>
     </div>

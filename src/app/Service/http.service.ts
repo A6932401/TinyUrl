@@ -22,7 +22,7 @@ export class HttpService {
 
   /** POST — create a new resource */
   post<T>(url: string, body: any): Observable<T> {
-    console.log('Saving URL:', body);
+ 
     return this.http.post<T>(url, body);
   }
 

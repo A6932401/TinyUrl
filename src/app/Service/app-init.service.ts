@@ -17,7 +17,7 @@ export class AppInitService {
     this.config = await lastValueFrom(
       this.http.get('/assets/appsettings.json')
     );
-    console.log('✅ Config loaded:', this.config);
+   
   }
 
   get apiUrl(): string {
